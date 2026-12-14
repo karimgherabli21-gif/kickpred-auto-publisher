@@ -87,7 +87,10 @@ async def receive_post(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 
 
-telegram_app.add_handler(MessageHandler(filters.ALL, receive_post))
+telegram_app.add_handler(
+    MessageHandler(filters.ALL, receive_post),
+    group=1
+)
 
 
 @asynccontextmanager

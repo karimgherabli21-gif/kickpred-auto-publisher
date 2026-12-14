@@ -2,8 +2,10 @@
 import os
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse
 from telegram import Update
 from telegram.ext import Application, MessageHandler, ContextTypes, filters
 
@@ -16,7 +18,6 @@ telegram_app = Application.builder().token(TOKEN).build()
 
 async def receive_post(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = update.message
-
     if not message:
         return
 
@@ -35,9 +36,7 @@ async def receive_post(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "سيتم تجهيزه للنشر على منصاتك."
     )
 
-telegram_app.add_handler(
-    MessageHandler(filters.ALL, receive_post)
-)
+telegram_app.add_handler(MessageHandler(filters.ALL, receive_post))
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -54,6 +53,13 @@ app = FastAPI(lifespan=lifespan)
 @app.get("/")
 async def home():
     return {"status": "KICKPRED DZ Bot is running"}
+
+@app.get("/tiktokqbbVfXyKmgzDKQxr2C68tsrawOUiGBxd.txt")
+async def tiktok_verification():
+    return FileResponse(
+        Path(__file__).parent / "tiktokqbbVfXyKmgzDKQxr2C68tsrawOUiGBxd.txt",
+        media_type="text/plain"
+    )
 
 @app.post("/webhook")
 async def webhook(request: Request):
